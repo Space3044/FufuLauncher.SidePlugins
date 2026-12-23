@@ -1,0 +1,11 @@
+.vs/
+.tools/
+bin/
+obj/
+dist/
+.ci-dependencies/
+docs/
+/tests/
+*.user
+*.log
+__pycache__/
