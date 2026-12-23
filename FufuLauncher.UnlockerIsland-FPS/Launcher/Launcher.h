@@ -1,0 +1,14 @@
+﻿#pragma once
+
+#ifdef LAUNCHER_EXPORTS
+#define LAUNCHER_API __declspec(dllexport)
+#else
+#endif
+
+extern "C" {
+    LAUNCHER_API int LaunchGameAndInject(const wchar_t* gamePath, const wchar_t* dllPath, const wchar_t* commandLineArgs, wchar_t* errorMessage, int errorMessageSize);
+    
+    LAUNCHER_API int GetDefaultDllPath(wchar_t* dllPath, int dllPathSize);
+    LAUNCHER_API bool ValidateGamePath(const wchar_t* gamePath);
+    LAUNCHER_API bool ValidateDllPath(const wchar_t* dllPath);
+}
