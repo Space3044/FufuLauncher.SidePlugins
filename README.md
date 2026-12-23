@@ -1,11 +1,11 @@
-# 副插件
+# FufuLauncher.SidePlugins
 
-FufuLauncher 相关副插件源码合集。
+FufuLauncher 相关副插件（Side Plugins）源码合集。
 
-- 主程序：`Space3044/FufuLauncher`（单独仓库）
-- 主插件：`Space3044/FufuLauncher.UnlockerIsland`（单独仓库）
+- 主程序：`FufuLauncher`（`Space3044/FufuLauncher`，单独仓库）
+- 主插件：`FufuLauncher.UnlockerIsland`（`Space3044/FufuLauncher.UnlockerIsland`，单独仓库）
 
-本仓库收录 Space3044 fork 的 FufuLauncher 副插件仓库，各插件保留在独立子目录中，并保留各自默认分支的提交历史。
+本仓库（`FufuLauncher.SidePlugins`）收录 Space3044 fork 的 FufuLauncher 副插件仓库，各插件保留在独立子目录中，并保留各自默认分支的提交历史。
 
 ## 插件目录
 
