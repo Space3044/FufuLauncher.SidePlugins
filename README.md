@@ -14,3 +14,7 @@ FufuLauncher 相关副插件（Side Plugins）源码合集。
 - `Main-UI-Custom-Plugin-for-FufuLauncher` — 主界面 UI 自定义插件（上游：`ChiyukiKazama/Main-UI-Custom-Plugin-for-FufuLauncher`）
 - `Skill-CD-Display-Plugin-for-FufuLauncher` — 全队技能 CD 显示插件（上游：`ChiyukiKazama/Skill-CD-Display-Plugin-for-FufuLauncher`）
 - `YuanShen-UnlockerLite` — 轻量解锁插件（上游：`Mapleawaa/YuanShen-UnlockerLite`）
+
+## release
+
+- `release/Autopickup/` — 仅有二进制的 Autopickup 插件（DLL + config.ini）
