@@ -150,6 +150,7 @@
     <ClInclude Include="ImGui\imstb_textedit.h" />
     <ClInclude Include="ImGui\imstb_truetype.h" />
     <ClInclude Include="MinHook\MinHook.h" />
+    <ClInclude Include="OfflineServicePolicy.h" />
     <ClInclude Include="Scanner.h" />
     <ClInclude Include="SecurityUtils.h" />
     <ClInclude Include="Utils.h" />

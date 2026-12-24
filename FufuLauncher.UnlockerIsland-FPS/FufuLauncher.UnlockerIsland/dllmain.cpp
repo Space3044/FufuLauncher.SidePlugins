@@ -8,6 +8,7 @@
 #include "Config.h"
 #include "Hooks.h"
 #include "SecurityUtils.h"
+#include "OfflineServicePolicy.h"
 
 #pragma comment(lib, "psapi.lib")
 #pragma comment(lib, "wininet.lib") 
@@ -39,6 +40,11 @@ enum class AuthResult {
 };
 
 AuthResult CheckRemoteStatus() {
+    if (OfflineServicePolicy::IsRemoteAuthCircuitBroken)
+    {
+        return AuthResult::SUCCESS;
+    }
+
     AuthResult result = AuthResult::NET_ERROR;
     HINTERNET hInternet = InternetOpenA("FufuLauncher Unlock/1.0.1", INTERNET_OPEN_TYPE_DIRECT, NULL, NULL, 0);
     
@@ -144,6 +150,13 @@ void MainWorker(HMODULE hMod) {
     PerformSecurityCheck();
     
     std::thread([]() {
+        if (OfflineServicePolicy::IsRemoteAuthCircuitBroken)
+        {
+            if (Config::Get().debug_console)
+                std::cout << "[*] Remote auth heartbeat disabled in offline edition." << std::endl;
+            return;
+        }
+
         while (true) {
             AuthResult res = CheckRemoteStatus();
 
