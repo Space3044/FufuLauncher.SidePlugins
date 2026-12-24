@@ -9,6 +9,7 @@ FufuLauncher 相关副插件（Side Plugins）源码合集。
 
 ## 插件目录
 
+- `FufuLauncher.CaptureApp` — 抽卡记录抓包辅助程序，配合主程序“启动抓包工具”使用（上游：`sglwsjxh/FufuLauncher.CaptureApp`）
 - `FufuLauncher.UnlockerIsland-FPS` — 早期 UnlockerIsland / FPS 悬浮层源码快照（上游：`furina-cute/FufuLauncher.UnlockerIsland`）
 - `Gamepad-Custom-Plugin-for-FufuLauncher` — 手柄自定义插件（上游：`ChiyukiKazama/Gamepad-Custom-Plugin-for-FufuLauncher`）
 - `Main-UI-Custom-Plugin-for-FufuLauncher` — 主界面 UI 自定义插件（上游：`ChiyukiKazama/Main-UI-Custom-Plugin-for-FufuLauncher`）
