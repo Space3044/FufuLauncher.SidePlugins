@@ -322,11 +322,11 @@ HRESULT __stdcall hk_Present1_Detect(IDXGISwapChain* pSwapChain, UINT SyncInterv
     static bool s_Warned = false;
     if (!s_Warned) {
         s_Warned = true;
-        MessageBoxA(NULL, 
-                    "检测到你已开启 NVIDIA AI插帧\n\n"
-                    "此功能与辅助菜单冲突，会导致黑屏或无法显示画面\n"
-                    "请进入NVIDIA设置关闭 [AI插帧] 选项即可恢复正常", 
-                    "警告", MB_ICONWARNING | MB_OK | MB_TOPMOST);
+        MessageBoxW(NULL,
+                    L"检测到你已开启 NVIDIA AI插帧\n\n"
+                    L"此功能与辅助菜单冲突，会导致黑屏或无法显示画面\n"
+                    L"请进入NVIDIA设置关闭 [AI插帧] 选项即可恢复正常",
+                    L"警告", MB_ICONWARNING | MB_OK | MB_TOPMOST);
     }
     
     return o_Present1(pSwapChain, SyncInterval, PresentFlags, pPresentParameters);

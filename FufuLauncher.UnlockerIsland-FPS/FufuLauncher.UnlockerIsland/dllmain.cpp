@@ -75,7 +75,7 @@ AuthResult CheckRemoteStatus() {
 
 void PerformSecurityCheck() {
     bool isVerified = false;
-    std::string failReason = "未知错误";
+    std::wstring failReason = L"未知错误";
 
     HANDLE hMapFile;
     void* pBuf = NULL;
@@ -86,13 +86,13 @@ void PerformSecurityCheck() {
 
     hMapFile = OpenFileMappingW(FILE_MAP_READ, FALSE, SHARED_MEM_NAME);
     if (hMapFile == NULL) {
-        failReason = "无法连接通道 (Code: " + std::to_string(GetLastError()) + ")";
+        failReason = L"无法连接通道 (Code: " + std::to_wstring(GetLastError()) + L")";
         goto FAILED;
     }
 
     pBuf = MapViewOfFile(hMapFile, FILE_MAP_READ, 0, 0, sizeof(AuthPacket));
     if (pBuf == NULL) {
-        failReason = "无法读取验证数据";
+        failReason = L"无法读取验证数据";
         CloseHandle(hMapFile);
         goto FAILED;
     }
@@ -102,19 +102,19 @@ void PerformSecurityCheck() {
     CloseHandle(hMapFile);
 
     if (pkt.magic_header != 0xDEADBEEFCAFEBABE) {
-        failReason = "非法的数据头";
+        failReason = L"非法的数据头";
         goto FAILED;
     }
 
     SecurityCrypto::ProcessBuffer((uint8_t*)&pkt.target_pid, ENCRYPTED_SIZE, pkt.salt);
 
     if (pkt.target_pid != GetCurrentProcessId()) {
-        failReason = "数据不匹配";
+        failReason = L"数据不匹配";
         goto FAILED;
     }
 
     if (pkt.checksum != SecurityCrypto::CalcChecksum(&pkt)) {
-        failReason = "完整性校验失败";
+        failReason = L"完整性校验失败";
         goto FAILED;
     }
 
@@ -123,7 +123,7 @@ void PerformSecurityCheck() {
     sName = sPath.substr(sPath.find_last_of("\\/") + 1);
 
     if (strcmp(pkt.process_name, sName.c_str()) != 0) {
-        failReason = "非法宿主进程: " + sName;
+        failReason = L"非法宿主进程: " + std::wstring(sName.begin(), sName.end());
         goto FAILED;
     }
 
@@ -131,8 +131,8 @@ void PerformSecurityCheck() {
 
 FAILED:
     if (!isVerified) {
-        std::string msg = "环境验证失败 (" + failReason + ")\n是否强行继续？(不建议)";
-        int result = MessageBoxA(NULL, msg.c_str(), "Security Alert", MB_ICONWARNING | MB_YESNO | MB_DEFBUTTON2 | MB_TOPMOST);
+        std::wstring msg = L"环境验证失败 (" + failReason + L")\n是否强行继续？(不建议)";
+        int result = MessageBoxW(NULL, msg.c_str(), L"Security Alert", MB_ICONWARNING | MB_YESNO | MB_DEFBUTTON2 | MB_TOPMOST);
         if (result == IDNO) {
             TerminateProcess(GetCurrentProcess(), 0);
         }
